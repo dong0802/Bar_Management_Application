@@ -1,0 +1,412 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1200.0" style="-fx-background-color: #1a1a2e;" stylesheets="@../css/navigation-styles.css" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.barmanagement.controller.MenuManagementController">
+    <children>
+        <!-- Sidebar Navigation -->
+        <VBox layoutX="0.0" layoutY="0.0" prefHeight="800.0" prefWidth="250.0" style="-fx-background-color: #16213e;" AnchorPane.bottomAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <children>
+                <!-- Logo Section -->
+                <HBox alignment="CENTER" prefHeight="60.0" prefWidth="250.0" style="-fx-background-color: #0f3460;">
+                    <children>
+                        <ImageView fitHeight="40.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@../images/bar-logo.png" />
+                            </image>
+                        </ImageView>
+                        <Label text="BarManager" textFill="WHITE">
+                            <font>
+                                <Font name="System Bold" size="18.0" />
+                            </font>
+                            <HBox.margin>
+                                <Insets left="10.0" />
+                            </HBox.margin>
+                        </Label>
+                    </children>
+                </HBox>
+
+                <!-- Navigation Buttons -->
+                <VBox prefHeight="720.0" prefWidth="250.0" spacing="5.0">
+                    <children>
+                        <Button alignment="BASELINE_LEFT" graphicTextGap="15.0" mnemonicParsing="false" onAction="#goBack" prefHeight="50.0" prefWidth="250.0" styleClass="nav-button" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px;" text="📊 Dashboard" />
+                        <Button alignment="BASELINE_LEFT" graphicTextGap="15.0" mnemonicParsing="false" onAction="#showPayment" prefHeight="50.0" prefWidth="250.0" styleClass="nav-button" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px;" text="💳 Thanh Toán" />
+                        <Button fx:id="menuBtn" alignment="BASELINE_LEFT" graphicTextGap="15.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="250.0" styleClass="nav-button nav-button-active" style="-fx-background-color: #e16428; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold;" text="🍸 Menu">
+                            <effect>
+                                <DropShadow />
+                            </effect>
+                        </Button>
+                        <Button alignment="BASELINE_LEFT" graphicTextGap="15.0" mnemonicParsing="false" onAction="#showOrder" prefHeight="50.0" prefWidth="250.0" styleClass="nav-button" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px;" text="🍽 Order" />
+                        <Button alignment="BASELINE_LEFT" graphicTextGap="15.0" mnemonicParsing="false" onAction="#showSettings" prefHeight="50.0" prefWidth="250.0" styleClass="nav-button" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px;" text="⚙ Quản Lý Bàn" />
+                    </children>
+                    <VBox.margin>
+                        <Insets top="20.0" />
+                    </VBox.margin>
+                    <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                    </padding>
+                </VBox>
+            </children>
+        </VBox>
+
+        <!-- Top Header Bar -->
+        <HBox layoutX="250.0" layoutY="0.0" prefHeight="60.0" prefWidth="950.0" style="-fx-background-color: #0f3460;" AnchorPane.leftAnchor="250.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <children>
+                <!-- Left: Title Section -->
+                <HBox alignment="CENTER_LEFT" prefWidth="475.0" HBox.hgrow="ALWAYS" spacing="20.0">
+                    <children>
+                        <Label text="🍸 Quản Lý Menu" textFill="WHITE">
+                            <font>
+                                <Font name="System Bold" size="20.0" />
+                            </font>
+                        </Label>
+                        <Label text="|" textFill="#4CAF50">
+                            <font>
+                                <Font name="System Bold" size="16.0" />
+                            </font>
+                        </Label>
+                        <Label text="Thêm, sửa, xóa món ăn" textFill="#B0B0B0">
+                            <font>
+                                <Font size="14.0" />
+                            </font>
+                        </Label>
+                    </children>
+                    <padding>
+                        <Insets left="30.0" />
+                    </padding>
+                </HBox>
+
+                <!-- Right: User Info -->
+                <HBox alignment="CENTER_RIGHT" prefWidth="475.0" spacing="15.0" HBox.hgrow="ALWAYS">
+                    <children>
+                        <Label fx:id="currentTimeLabel" textFill="WHITE">
+                            <font><Font size="14.0"/></font>
+                        </Label>
+                        <Circle fill="#e16428" radius="18.0" />
+                        <Label text="Admin" textFill="WHITE">
+                            <font>
+                                <Font name="System Bold" size="14.0" />
+                            </font>
+                        </Label>
+                        <Button mnemonicParsing="false" onAction="#handleLogout"
+                                prefHeight="32.0" prefWidth="85.0"
+                                style="-fx-background-color: #e16428; -fx-text-fill: white; -fx-background-radius: 6; -fx-font-size: 12px;"
+                                text="Đăng xuất" />
+                    </children>
+                    <padding>
+                        <Insets right="30.0" />
+                    </padding>
+                </HBox>
+            </children>
+        </HBox>
+
+        <!-- Main Content Area -->
+        <ScrollPane layoutX="250.0" layoutY="60.0" prefHeight="740.0" prefWidth="950.0" style="-fx-background-color: transparent;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="250.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="60.0">
+            <content>
+                <VBox prefHeight="1400.0" prefWidth="930.0" spacing="20.0" style="-fx-background-color: #1a1a2e;">
+                    <children>
+                        <!-- Menu Management Form Section -->
+                        <VBox prefWidth="930.0" spacing="15.0">
+                            <children>
+                                <Label text="📋 Thông Tin Menu" textFill="WHITE">
+                                    <font>
+                                        <Font name="System Bold" size="18.0" />
+                                    </font>
+                                </Label>
+
+                                <!-- Add/Edit Form -->
+                                <VBox spacing="15.0" style="-fx-background-color: #16213e; -fx-background-radius: 15; -fx-padding: 20;">
+                                    <children>
+                                        <HBox spacing="20.0">
+                                            <children>
+                                                <!-- Name Field -->
+                                                <VBox spacing="8.0" HBox.hgrow="ALWAYS">
+                                                    <children>
+                                                        <Label text="Tên Món" textFill="WHITE">
+                                                            <font>
+                                                                <Font name="System Bold" size="14.0" />
+                                                            </font>
+                                                        </Label>
+                                                        <TextField fx:id="txtName" prefHeight="35.0" promptText="Nhập tên món..." style="-fx-background-color: #0f3460; -fx-text-fill: white; -fx-prompt-text-fill: #B0B0B0;" />
+                                                    </children>
+                                                </VBox>
+
+                                                <!-- Price Field -->
+                                                <VBox spacing="8.0">
+                                                    <children>
+                                                        <Label text="💰 Giá (VNĐ)" textFill="WHITE">
+                                                            <font>
+                                                                <Font name="System Bold" size="14.0" />
+                                                            </font>
+                                                        </Label>
+                                                        <TextField fx:id="txtPrice" prefHeight="35.0" prefWidth="150.0" promptText="0" style="-fx-background-color: #0f3460; -fx-text-fill: white; -fx-prompt-text-fill: #B0B0B0;" />
+                                                    </children>
+                                                </VBox>
+
+                                                <!-- Category Field -->
+                                                <VBox spacing="8.0">
+                                                    <children>
+                                                        <Label text="Loại" textFill="WHITE">
+                                                            <font>
+                                                                <Font name="System Bold" size="14.0" />
+                                                            </font>
+                                                        </Label>
+                                                        <ComboBox fx:id="cbCategory" prefHeight="35.0" prefWidth="120.0" style="-fx-background-color: #0f3460; -fx-text-fill: white;" />
+                                                    </children>
+                                                </VBox>
+                                            </children>
+                                        </HBox>
+
+                                        <!-- Image picker + preview -->
+                                        <HBox spacing="10.0">
+                                            <children>
+                                                <Button fx:id="btnChooseImage" text="Chọn ảnh..." onAction="#handleChooseImage"
+                                                        prefHeight="35.0" style="-fx-background-color: #0f3460; -fx-text-fill: white; -fx-background-radius: 6;" />
+                                                <ImageView fx:id="imgPreview" fitWidth="80.0" fitHeight="80.0" preserveRatio="true" />
+                                                <Label text="(Tuỳ chọn) Chọn ảnh để gắn cho món" textFill="#B0B0B0" />
+                                            </children>
+                                        </HBox>
+
+                                        <!-- Action Buttons -->
+                                        <HBox spacing="15.0" alignment="CENTER">
+                                            <children>
+                                                <Button fx:id="btnAdd" onAction="#add" prefHeight="40.0" prefWidth="100.0" style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-background-radius: 8;" text="➕ Thêm">
+                                                    <font>
+                                                        <Font name="System Bold" size="12.0" />
+                                                    </font>
+                                                </Button>
+                                                <Button fx:id="btnUpdate" onAction="#update" prefHeight="40.0" prefWidth="100.0" style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-background-radius: 8;" text="📝 Sửa">
+                                                    <font>
+                                                        <Font name="System Bold" size="12.0" />
+                                                    </font>
+                                                </Button>
+                                                <Button fx:id="btnDelete" onAction="#delete" prefHeight="40.0" prefWidth="100.0" style="-fx-background-color: #f44336; -fx-text-fill: white; -fx-background-radius: 8;" text="🚮 Xóa">
+                                                    <font>
+                                                        <Font name="System Bold" size="12.0" />
+                                                    </font>
+                                                </Button>
+                                                <Button fx:id="btnRefresh" onAction="#refresh" prefHeight="40.0" prefWidth="100.0" style="-fx-background-color: #FF9800; -fx-text-fill: white; -fx-background-radius: 8;" text="🔄 Làm mới">
+                                                    <font>
+                                                        <Font name="System Bold" size="12.0" />
+                                                    </font>
+                                                </Button>
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                    <effect>
+                                        <DropShadow color="#16213e" radius="10.0" />
+                                    </effect>
+                                </VBox>
+                            </children>
+                            <padding>
+                                <Insets left="20.0" right="20.0" />
+                            </padding>
+                        </VBox>
+
+                        <!-- Menu Display Section - THAY ĐỔI từ Table thành Grid -->
+                        <VBox prefWidth="930.0" spacing="15.0">
+                            <children>
+                                <HBox alignment="CENTER_LEFT" spacing="20.0">
+                                    <children>
+                                        <Label text="📊 Danh Sách Menu" textFill="WHITE">
+                                            <font>
+                                                <Font name="System Bold" size="18.0" />
+                                            </font>
+                                        </Label>
+
+                                        <!-- Category Filter -->
+                                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                            <children>
+                                                <Label text="Lọc theo:" textFill="WHITE">
+                                                    <font>
+                                                        <Font name="System Bold" size="12.0" />
+                                                    </font>
+                                                </Label>
+                                                <ComboBox fx:id="cbCategoryFilter" prefWidth="140.0" style="-fx-background-color: #0f3460; -fx-text-fill: white;" />
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </HBox>
+
+                                <!-- Menu Grid Container -->
+                                <VBox style="-fx-background-color: #16213e; -fx-background-radius: 15; -fx-padding: 20;">
+                                    <children>
+                                        <ScrollPane hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" fitToWidth="true" style="-fx-background-color: transparent; -fx-background: transparent;">
+                                            <content>
+                                                <FlowPane fx:id="menuGridContainer" prefHeight="400.0" style="-fx-background-color: transparent;">
+                                                </FlowPane>
+                                            </content>
+                                        </ScrollPane>
+                                    </children>
+                                    <effect>
+                                        <DropShadow color="#16213e" radius="10.0" />
+                                    </effect>
+                                </VBox>
+                            </children>
+                            <padding>
+                                <Insets left="20.0" right="20.0" />
+                            </padding>
+                        </VBox>
+
+                        <!-- Quick Stats Section -->
+                        <VBox prefWidth="930.0" spacing="15.0">
+                            <children>
+                                <Label text="📈 Thống Kê Nhanh" textFill="WHITE">
+                                    <font>
+                                        <Font name="System Bold" size="18.0" />
+                                    </font>
+                                </Label>
+
+                                <HBox spacing="20.0" style="-fx-background-color: #16213e; -fx-background-radius: 15; -fx-padding: 20;">
+                                    <children>
+                                        <!-- Total Items Card -->
+                                        <VBox alignment="CENTER" spacing="10.0" style="-fx-background-color: #4CAF50; -fx-background-radius: 10; -fx-padding: 20;" HBox.hgrow="ALWAYS">
+                                            <children>
+                                                <Label text="🍽" textFill="WHITE">
+                                                    <font>
+                                                        <Font size="24.0" />
+                                                    </font>
+                                                </Label>
+                                                <Label fx:id="lblTotalItems" text="0" textFill="WHITE">
+                                                    <font>
+                                                        <Font name="System Bold" size="20.0" />
+                                                    </font>
+                                                </Label>
+                                                <Label text="Tổng Món" textFill="WHITE">
+                                                    <font>
+                                                        <Font name="System Bold" size="12.0" />
+                                                    </font>
+                                                </Label>
+                                            </children>
+                                        </VBox>
+
+                                        <!-- Drinks Card -->
+                                        <VBox alignment="CENTER" spacing="10.0" style="-fx-background-color: #2196F3; -fx-background-radius: 10; -fx-padding: 20;" HBox.hgrow="ALWAYS">
+                                            <children>
+                                                <Label text="🍸" textFill="WHITE">
+                                                    <font>
+                                                        <Font size="24.0" />
+                                                    </font>
+                                                </Label>
+                                                <Label fx:id="lblDrinkCount" text="0" textFill="WHITE">
+                                                    <font>
+                                                        <Font name="System Bold" size="20.0" />
+                                                    </font>
+                                                </Label>
+                                                <Label text="Đồ Uống" textFill="WHITE">
+                                                    <font>
+                                                        <Font name="System Bold" size="12.0" />
+                                                    </font>
+                                                </Label>
+                                            </children>
+                                        </VBox>
+
+                                        <!-- Food Card -->
+                                        <VBox alignment="CENTER" spacing="10.0" style="-fx-background-color: #FF9800; -fx-background-radius: 10; -fx-padding: 20;" HBox.hgrow="ALWAYS">
+                                            <children>
+                                                <Label text="🍕" textFill="WHITE">
+                                                    <font>
+                                                        <Font size="24.0" />
+                                                    </font>
+                                                </Label>
+                                                <Label fx:id="lblFoodCount" text="0" textFill="WHITE">
+                                                    <font>
+                                                        <Font name="System Bold" size="20.0" />
+                                                    </font>
+                                                </Label>
+                                                <Label text="Đồ Ăn" textFill="WHITE">
+                                                    <font>
+                                                        <Font name="System Bold" size="12.0" />
+                                                    </font>
+                                                </Label>
+                                            </children>
+                                        </VBox>
+
+                                        <!-- Average Price Card -->
+                                        <VBox alignment="CENTER" spacing="10.0" style="-fx-background-color: #9C27B0; -fx-background-radius: 10; -fx-padding: 20;" HBox.hgrow="ALWAYS">
+                                            <children>
+                                                <Label text="💰" textFill="WHITE">
+                                                    <font>
+                                                        <Font size="24.0" />
+                                                    </font>
+                                                </Label>
+                                                <Label fx:id="lblAvgPrice" text="0" textFill="WHITE">
+                                                    <font>
+                                                        <Font name="System Bold" size="20.0" />
+                                                    </font>
+                                                </Label>
+                                                <Label text="Giá TB (k)" textFill="WHITE">
+                                                    <font>
+                                                        <Font name="System Bold" size="12.0" />
+                                                    </font>
+                                                </Label>
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                    <effect>
+                                        <DropShadow color="#16213e" radius="10.0" />
+                                    </effect>
+                                </HBox>
+                            </children>
+                            <padding>
+                                <Insets left="20.0" right="20.0" />
+                            </padding>
+                        </VBox>
+
+                        <!-- Quick Actions Section -->
+                        <VBox prefWidth="930.0" spacing="15.0">
+                            <children>
+                                <Label text="⚡ Thao Tác Nhanh" textFill="WHITE">
+                                    <font>
+                                        <Font name="System Bold" size="16.0" />
+                                    </font>
+                                </Label>
+
+                                <HBox spacing="15.0" style="-fx-background-color: #16213e; -fx-background-radius: 15; -fx-padding: 20;">
+                                    <children>
+                                        <Button onAction="#showOrder" prefHeight="50.0" prefWidth="150.0" style="-fx-background-color: #FF9800; -fx-text-fill: white; -fx-background-radius: 10;" text="🍽 Đến Order">
+                                            <font>
+                                                <Font name="System Bold" size="12.0" />
+                                            </font>
+                                        </Button>
+                                        <Button onAction="#exportMenu" prefHeight="50.0" prefWidth="150.0" style="-fx-background-color: #9C27B0; -fx-text-fill: white; -fx-background-radius: 10;" text="📊 Xuất Menu">
+                                            <font>
+                                                <Font name="System Bold" size="12.0" />
+                                            </font>
+                                        </Button>
+                                        <Button onAction="#importMenu" prefHeight="50.0" prefWidth="150.0" style="-fx-background-color: #607D8B; -fx-text-fill: white; -fx-background-radius: 10;" text="📥 Nhập Menu">
+                                            <font>
+                                                <Font name="System Bold" size="12.0" />
+                                            </font>
+                                        </Button>
+                                        <Button onAction="#goBack" prefHeight="50.0" prefWidth="150.0" style="-fx-background-color: #795548; -fx-text-fill: white; -fx-background-radius: 10;" text="🏠 Về Trang Chủ">
+                                            <font>
+                                                <Font name="System Bold" size="12.0" />
+                                            </font>
+                                        </Button>
+                                    </children>
+                                    <effect>
+                                        <DropShadow color="#16213e" radius="10.0" />
+                                    </effect>
+                                </HBox>
+                            </children>
+                            <padding>
+                                <Insets left="20.0" right="20.0" />
+                            </padding>
+                        </VBox>
+                    </children>
+                    <padding>
+                        <Insets bottom="20.0" top="20.0" />
+                    </padding>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </children>
+</AnchorPane>

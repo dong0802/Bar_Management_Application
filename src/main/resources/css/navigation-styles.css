@@ -1,0 +1,100 @@
+/* Navigation Button Base Styles */
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-alignment: baseline-left;
+    -fx-graphic-text-gap: 15.0;
+    -fx-padding: 15 20 15 20;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-cursor: hand;
+    -fx-transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    -fx-scale-x: 1.0;
+    -fx-scale-y: 1.0;
+}
+
+/* Navigation Button Hover Effects - ENHANCED SCALE ONLY */
+.nav-button:hover {
+    -fx-scale-x: 1.08;
+    -fx-scale-y: 1.08;
+    -fx-effect: dropshadow(gaussian, rgba(225, 100, 40, 0.8), 20, 0.4, 0, 8);
+    -fx-translate-x: 5px;
+    -fx-translate-y: -2px;
+}
+
+/* Active Navigation Button */
+.nav-button-active {
+    -fx-background-color: linear-gradient(to right, #e16428, #ff7b47);
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-alignment: baseline-left;
+    -fx-graphic-text-gap: 15.0;
+    -fx-padding: 15 20 15 20;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-effect: dropshadow(gaussian, rgba(225, 100, 40, 0.8), 20, 0.4, 0, 8);
+}
+
+/* Active Button Hover (enhanced scale effect) */
+.nav-button-active:hover {
+    -fx-scale-x: 1.06;
+    -fx-scale-y: 1.06;
+    -fx-effect: dropshadow(gaussian, rgba(225, 100, 40, 0.9), 25, 0.5, 0, 10);
+    -fx-translate-x: 3px;
+    -fx-translate-y: -1px;
+}
+
+/* All navigation buttons use the same hover effect - only scale, no color change */
+
+/* Sidebar Hover Effects */
+.sidebar-container:hover {
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.3), 20, 0.2, 5, 0);
+}
+
+/* Logo Section Hover */
+.logo-section:hover {
+    -fx-background-color: linear-gradient(to right, #0f3460, #1565C0);
+    -fx-effect: dropshadow(gaussian, rgba(21, 101, 192, 0.4), 10, 0.3, 0, 3);
+}
+
+/* Navigation Container Animation */
+.nav-container {
+    -fx-padding: 10 10 10 10;
+    -fx-spacing: 8;
+}
+
+/* Button Press Effect - ENHANCED */
+.nav-button:pressed {
+    -fx-scale-x: 0.95;
+    -fx-scale-y: 0.95;
+    -fx-effect: dropshadow(gaussian, rgba(225, 100, 40, 0.8), 10, 0.2, 0, 2);
+    -fx-translate-x: 2px;
+    -fx-translate-y: 1px;
+}
+
+/* Smooth Transition for all buttons - ENHANCED */
+.nav-button, .nav-button-active {
+    -fx-transition: -fx-background-color 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    -fx-scale-x 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    -fx-scale-y 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    -fx-effect 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    -fx-translate-x 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    -fx-translate-y 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Additional hover effects for better visual feedback */
+.nav-button:hover .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+/* Logo section hover enhancement */
+.logo-section:hover {
+    -fx-background-color: linear-gradient(to right, #0f3460, #1565C0);
+    -fx-effect: dropshadow(gaussian, rgba(21, 101, 192, 0.4), 10, 0.3, 0, 3);
+    -fx-scale-x: 1.02;
+    -fx-scale-y: 1.02;
+    -fx-transition: all 0.3s ease;
+}

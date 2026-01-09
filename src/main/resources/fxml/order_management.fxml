@@ -1,0 +1,807 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1200.0" style="-fx-background-color: #1a1a2e;" stylesheets="@../css/navigation-styles.css" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.barmanagement.controller.OrderController">
+    <children>
+        <!-- Sidebar Navigation -->
+        <VBox layoutX="0.0" layoutY="0.0" prefHeight="800.0" prefWidth="250.0" style="-fx-background-color: #16213e;" AnchorPane.bottomAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <children>
+                <!-- Logo Section -->
+                <HBox alignment="CENTER" prefHeight="60.0" prefWidth="250.0" style="-fx-background-color: #0f3460;">
+                    <children>
+                        <ImageView fitHeight="40.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@../images/bar-logo.png" />
+                            </image>
+                        </ImageView>
+                        <Label text="BarManager" textFill="WHITE">
+                            <font>
+                                <Font name="System Bold" size="18.0" />
+                            </font>
+                            <HBox.margin>
+                                <Insets left="10.0" />
+                            </HBox.margin>
+                        </Label>
+                    </children>
+                </HBox>
+
+                <!-- Navigation Buttons -->
+                <VBox prefHeight="720.0" prefWidth="250.0" spacing="5.0">
+                    <children>
+                        <Button alignment="BASELINE_LEFT" graphicTextGap="15.0" mnemonicParsing="false" onAction="#goBack" prefHeight="50.0" prefWidth="250.0" styleClass="nav-button" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px;" text="📊 Dashboard" />
+                        <Button alignment="BASELINE_LEFT" graphicTextGap="15.0" mnemonicParsing="false" onAction="#showPayment" prefHeight="50.0" prefWidth="250.0" styleClass="nav-button" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px;" text="💳 Thanh Toán" />
+                        <Button alignment="BASELINE_LEFT" graphicTextGap="15.0" mnemonicParsing="false" onAction="#showMenu" prefHeight="50.0" prefWidth="250.0" styleClass="nav-button" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px;" text="🍸 Menu" />
+                        <Button fx:id="inventoryBtn" alignment="BASELINE_LEFT" graphicTextGap="15.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="250.0" styleClass="nav-button nav-button-active" style="-fx-background-color: #e16428; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold;" text="🍽 Order">
+                            <effect>
+                                <DropShadow />
+                            </effect>
+                        </Button>
+                        <Button alignment="BASELINE_LEFT" graphicTextGap="15.0" mnemonicParsing="false" onAction="#showTableManagement" prefHeight="50.0" prefWidth="250.0" styleClass="nav-button" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px;" text="⚙ Quản Lý Bàn" />
+                    </children>
+                    <VBox.margin>
+                        <Insets top="20.0" />
+                    </VBox.margin>
+                    <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                    </padding>
+                </VBox>
+            </children>
+        </VBox>
+
+        <!-- Top Header Bar -->
+        <HBox layoutX="250.0" layoutY="0.0" prefHeight="60.0" prefWidth="950.0" style="-fx-background-color: #0f3460;" AnchorPane.leftAnchor="250.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <children>
+                <!-- Left: Title Section -->
+                <HBox alignment="CENTER_LEFT" prefWidth="475.0" HBox.hgrow="ALWAYS" spacing="20.0">
+                    <children>
+                        <Label text="🍽 Quản Lý Order" textFill="WHITE">
+                            <font>
+                                <Font name="System Bold" size="20.0" />
+                            </font>
+                        </Label>
+                        <Label text="|" textFill="#4CAF50">
+                            <font>
+                                <Font name="System Bold" size="16.0" />
+                            </font>
+                        </Label>
+                        <Label text="Tạo và quản lý đơn hàng" textFill="#B0B0B0">
+                            <font>
+                                <Font size="14.0" />
+                            </font>
+                        </Label>
+                    </children>
+                    <padding>
+                        <Insets left="30.0" />
+                    </padding>
+                </HBox>
+
+                <!-- Right: User Info -->
+                <HBox alignment="CENTER_RIGHT" prefWidth="475.0" spacing="15.0" HBox.hgrow="ALWAYS">
+                    <children>
+                        <Label fx:id="currentTimeLabel" textFill="WHITE">
+                            <font><Font size="14.0"/></font>
+                        </Label>
+                        <Circle fill="#e16428" radius="18.0" />
+                        <Label text="Admin" textFill="WHITE">
+                            <font>
+                                <Font name="System Bold" size="14.0" />
+                            </font>
+                        </Label>
+                        <Button mnemonicParsing="false" onAction="#handleLogout"
+                                prefHeight="32.0" prefWidth="85.0"
+                                style="-fx-background-color: #e16428; -fx-text-fill: white; -fx-background-radius: 6; -fx-font-size: 12px;"
+                                text="Đăng xuất" />
+                    </children>
+                    <padding>
+                        <Insets right="30.0" />
+                    </padding>
+                </HBox>
+            </children>
+        </HBox>
+
+        <!-- Main Content Area với Popup Overlay -->
+        <StackPane layoutX="250.0" layoutY="60.0" prefHeight="740.0" prefWidth="950.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="250.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="60.0">
+            <children>
+                <!-- Main Content -->
+                <ScrollPane style="-fx-background-color: transparent;">
+                    <content>
+                        <VBox prefHeight="1400.0" prefWidth="930.0" spacing="20.0" style="-fx-background-color: #1a1a2e;">
+                            <children>
+                                <!-- Table Layout Section -->
+                                <VBox prefWidth="930.0" spacing="15.0">
+                                    <children>
+                                        <HBox alignment="CENTER_LEFT" spacing="15.0">
+                                            <children>
+                                                <Label text="Chọn Bàn" textFill="WHITE">
+                                                    <font>
+                                                        <Font name="System Bold" size="18.0" />
+                                                    </font>
+                                                </Label>
+                                                <Label fx:id="selectedTableLabel" text="(Chưa chọn bàn)" textFill="#e16428">
+                                                    <font>
+                                                        <Font name="System Bold" size="14.0" />
+                                                    </font>
+                                                </Label>
+                                            </children>
+                                        </HBox>
+
+                                        <!-- Instruction Label -->
+
+
+                                        <!-- Table Grid -->
+                                        <VBox style="-fx-background-color: #16213e; -fx-background-radius: 15; -fx-padding: 25;">
+                                            <children>
+                                                <!-- Legend -->
+                                                <HBox alignment="CENTER" spacing="30.0" style="-fx-padding: 0 0 15 0;">
+                                                    <children>
+                                                        <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                                            <children>
+                                                                <Circle fill="#4CAF50" radius="8.0" />
+                                                                <Label text="Trống" textFill="WHITE">
+                                                                    <font>
+                                                                        <Font size="12.0" />
+                                                                    </font>
+                                                                </Label>
+                                                            </children>
+                                                        </HBox>
+                                                        <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                                            <children>
+                                                                <Circle fill="#f44336" radius="8.0" />
+                                                                <Label text="Đang sử dụng" textFill="WHITE">
+                                                                    <font>
+                                                                        <Font size="12.0" />
+                                                                    </font>
+                                                                </Label>
+                                                            </children>
+                                                        </HBox>
+                                                        <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                                            <children>
+                                                                <Circle fill="#FF9800" radius="8.0" />
+                                                                <Label text="Đặt trước" textFill="WHITE">
+                                                                    <font>
+                                                                        <Font size="12.0" />
+                                                                    </font>
+                                                                </Label>
+                                                            </children>
+                                                        </HBox>
+                                                        <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                                            <children>
+                                                                <Circle fill="#9C27B0" radius="8.0" />
+                                                                <Label text="Đang chọn" textFill="WHITE">
+                                                                    <font>
+                                                                        <Font size="12.0" />
+                                                                    </font>
+                                                                </Label>
+                                                            </children>
+                                                        </HBox>
+                                                    </children>
+                                                </HBox>
+
+                                                <!-- Separator -->
+                                                <Pane prefHeight="1.0" style="-fx-background-color: #2a3d5c;">
+                                                    <VBox.margin>
+                                                        <Insets top="15.0" bottom="25.0" />
+                                                    </VBox.margin>
+                                                </Pane>
+
+                                                <!-- Tables Grid -->
+                                                <GridPane fx:id="tableGrid" alignment="CENTER" hgap="50.0" vgap="40.0">
+                                                    <children>
+                                                        <!-- Row 1 -->
+                                                        <!-- Bàn 1 -->
+                                                        <StackPane onMouseClicked="#selectTable" userData="1" GridPane.columnIndex="0" GridPane.rowIndex="0" style="-fx-cursor: hand;">
+                                                            <children>
+                                                                <!-- Main table -->
+                                                                <Rectangle arcHeight="10.0" arcWidth="10.0" fill="#4CAF50" height="60.0" width="80.0" stroke="#ffffff" strokeWidth="2.0" />
+                                                                <!-- Top chair -->
+                                                                <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#2E7D32" height="15.0" width="25.0" translateY="-37.5" />
+                                                                <!-- Bottom chair -->
+                                                                <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#2E7D32" height="15.0" width="25.0" translateY="37.5" />
+                                                                <!-- Left chair -->
+                                                                <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#2E7D32" height="25.0" width="15.0" translateX="-47.5" />
+                                                                <!-- Right chair -->
+                                                                <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#2E7D32" height="25.0" width="15.0" translateX="47.5" />
+                                                                <!-- Table label -->
+                                                                <Label text="Bàn 1" textFill="WHITE">
+                                                                    <font>
+                                                                        <Font name="System Bold" size="12.0" />
+                                                                    </font>
+                                                                </Label>
+                                                            </children>
+                                                            <effect>
+                                                                <DropShadow color="#4CAF50" radius="5.0" />
+                                                            </effect>
+                                                        </StackPane>
+
+                                                        <!-- Bàn 2 -->
+                                                        <StackPane onMouseClicked="#selectTable" userData="2" GridPane.columnIndex="1" GridPane.rowIndex="0" style="-fx-cursor: hand;">
+                                                            <children>
+                                                                <Rectangle arcHeight="10.0" arcWidth="10.0" fill="#4CAF50" height="60.0" width="80.0" stroke="#ffffff" strokeWidth="2.0" />
+                                                                <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#2E7D32" height="15.0" width="25.0" translateY="-37.5" />
+                                                                <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#2E7D32" height="15.0" width="25.0" translateY="37.5" />
+                                                                <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#2E7D32" height="25.0" width="15.0" translateX="-47.5" />
+                                                                <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#2E7D32" height="25.0" width="15.0" translateX="47.5" />
+                                                                <Label text="Bàn 2" textFill="WHITE">
+                                                                    <font>
+                                                                        <Font name="System Bold" size="12.0" />
+                                                                    </font>
+                                                                </Label>
+                                                            </children>
+                                                            <effect>
+                                                                <DropShadow color="#4CAF50" radius="5.0" />
+                                                            </effect>
+                                                        </StackPane>
+
+                                                        <!-- Bàn 3 -->
+                                                        <StackPane onMouseClicked="#selectTable" userData="3" GridPane.columnIndex="2" GridPane.rowIndex="0" style="-fx-cursor: hand;">
+                                                            <children>
+                                                                <Rectangle arcHeight="10.0" arcWidth="10.0" fill="#f44336" height="60.0" width="80.0" stroke="#ffffff" strokeWidth="2.0" />
+                                                                <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#B71C1C" height="15.0" width="25.0" translateY="-37.5" />
+                                                                <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#B71C1C" height="15.0" width="25.0" translateY="37.5" />
+                                                                <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#B71C1C" height="25.0" width="15.0" translateX="-47.5" />
+                                                                <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#B71C1C" height="25.0" width="15.0" translateX="47.5" />
+                                                                <Label text="Bàn 3" textFill="WHITE">
+                                                                    <font>
+                                                                        <Font name="System Bold" size="12.0" />
+                                                                    </font>
+                                                                </Label>
+                                                            </children>
+                                                            <effect>
+                                                                <DropShadow color="#f44336" radius="5.0" />
+                                                            </effect>
+                                                        </StackPane>
+
+                                                        <!-- Bàn 4 -->
+                                                        <StackPane onMouseClicked="#selectTable" userData="4" GridPane.columnIndex="3" GridPane.rowIndex="0" style="-fx-cursor: hand;">
+                                                            <children>
+                                                                <Rectangle arcHeight="10.0" arcWidth="10.0" fill="#4CAF50" height="60.0" width="80.0" stroke="#ffffff" strokeWidth="2.0" />
+                                                                <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#2E7D32" height="15.0" width="25.0" translateY="-37.5" />
+                                                                <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#2E7D32" height="15.0" width="25.0" translateY="37.5" />
+                                                                <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#2E7D32" height="25.0" width="15.0" translateX="-47.5" />
+                                                                <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#2E7D32" height="25.0" width="15.0" translateX="47.5" />
+                                                                <Label text="Bàn 4" textFill="WHITE">
+                                                                    <font>
+                                                                        <Font name="System Bold" size="12.0" />
+                                                                    </font>
+                                                                </Label>
+                                                            </children>
+                                                            <effect>
+                                                                <DropShadow color="#4CAF50" radius="5.0" />
+                                                            </effect>
+                                                        </StackPane>
+
+                                                        <!-- Bàn 5 -->
+                                                        <StackPane onMouseClicked="#selectTable" userData="5" GridPane.columnIndex="4" GridPane.rowIndex="0" style="-fx-cursor: hand;">
+                                                            <children>
+                                                                <Rectangle arcHeight="10.0" arcWidth="10.0" fill="#FF9800" height="60.0" width="80.0" stroke="#ffffff" strokeWidth="2.0" />
+                                                                <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#E65100" height="15.0" width="25.0" translateY="-37.5" />
+                                                                <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#E65100" height="15.0" width="25.0" translateY="37.5" />
+                                                                <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#E65100" height="25.0" width="15.0" translateX="-47.5" />
+                                                                <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#E65100" height="25.0" width="15.0" translateX="47.5" />
+                                                                <Label text="Bàn 5" textFill="WHITE">
+                                                                    <font>
+                                                                        <Font name="System Bold" size="12.0" />
+                                                                    </font>
+                                                                </Label>
+                                                            </children>
+                                                            <effect>
+                                                                <DropShadow color="#FF9800" radius="5.0" />
+                                                            </effect>
+                                                        </StackPane>
+
+                                                        <!-- VIP 1 -->
+                                                        <StackPane onMouseClicked="#selectTable" userData="6" GridPane.columnIndex="5" GridPane.rowIndex="0" style="-fx-cursor: hand;">
+                                                            <children>
+                                                                <Rectangle arcHeight="10.0" arcWidth="10.0" fill="#9C27B0" height="60.0" width="80.0" stroke="#ffffff" strokeWidth="2.0" />
+                                                                <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#4A148C" height="15.0" width="25.0" translateY="-37.5" />
+                                                                <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#4A148C" height="15.0" width="25.0" translateY="37.5" />
+                                                                <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#4A148C" height="25.0" width="15.0" translateX="-47.5" />
+                                                                <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#4A148C" height="25.0" width="15.0" translateX="47.5" />
+                                                                <Label text="VIP 1" textFill="WHITE">
+                                                                    <font>
+                                                                        <Font name="System Bold" size="12.0" />
+                                                                    </font>
+                                                                </Label>
+                                                            </children>
+                                                            <effect>
+                                                                <DropShadow color="#9C27B0" radius="5.0" />
+                                                            </effect>
+                                                        </StackPane>
+
+                                                        <!-- Row 2 -->
+                                                        <!-- Bàn 7 -->
+                                                        <StackPane onMouseClicked="#selectTable" userData="7" GridPane.columnIndex="0" GridPane.rowIndex="1" style="-fx-cursor: hand;">
+                                                            <children>
+                                                                <Rectangle arcHeight="10.0" arcWidth="10.0" fill="#4CAF50" height="60.0" width="80.0" stroke="#ffffff" strokeWidth="2.0" />
+                                                                <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#2E7D32" height="15.0" width="25.0" translateY="-37.5" />
+                                                                <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#2E7D32" height="15.0" width="25.0" translateY="37.5" />
+                                                                <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#2E7D32" height="25.0" width="15.0" translateX="-47.5" />
+                                                                <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#2E7D32" height="25.0" width="15.0" translateX="47.5" />
+                                                                <Label text="Bàn 7" textFill="WHITE">
+                                                                    <font>
+                                                                        <Font name="System Bold" size="12.0" />
+                                                                    </font>
+                                                                </Label>
+                                                            </children>
+                                                            <effect>
+                                                                <DropShadow color="#4CAF50" radius="5.0" />
+                                                            </effect>
+                                                        </StackPane>
+
+                                                        <!-- Bàn 8 -->
+                                                        <StackPane onMouseClicked="#selectTable" userData="8" GridPane.columnIndex="1" GridPane.rowIndex="1" style="-fx-cursor: hand;">
+                                                            <children>
+                                                                <Rectangle arcHeight="10.0" arcWidth="10.0" fill="#f44336" height="60.0" width="80.0" stroke="#ffffff" strokeWidth="2.0" />
+                                                                <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#B71C1C" height="15.0" width="25.0" translateY="-37.5" />
+                                                                <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#B71C1C" height="15.0" width="25.0" translateY="37.5" />
+                                                                <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#B71C1C" height="25.0" width="15.0" translateX="-47.5" />
+                                                                <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#B71C1C" height="25.0" width="15.0" translateX="47.5" />
+                                                                <Label text="Bàn 8" textFill="WHITE">
+                                                                    <font>
+                                                                        <Font name="System Bold" size="12.0" />
+                                                                    </font>
+                                                                </Label>
+                                                            </children>
+                                                            <effect>
+                                                                <DropShadow color="#f44336" radius="5.0" />
+                                                            </effect>
+                                                        </StackPane>
+
+                                                        <!-- Bàn 9 -->
+                                                        <StackPane onMouseClicked="#selectTable" userData="9" GridPane.columnIndex="2" GridPane.rowIndex="1" style="-fx-cursor: hand;">
+                                                            <children>
+                                                                <Rectangle arcHeight="10.0" arcWidth="10.0" fill="#4CAF50" height="60.0" width="80.0" stroke="#ffffff" strokeWidth="2.0" />
+                                                                <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#2E7D32" height="15.0" width="25.0" translateY="-37.5" />
+                                                                <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#2E7D32" height="15.0" width="25.0" translateY="37.5" />
+                                                                <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#2E7D32" height="25.0" width="15.0" translateX="-47.5" />
+                                                                <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#2E7D32" height="25.0" width="15.0" translateX="47.5" />
+                                                                <Label text="Bàn 9" textFill="WHITE">
+                                                                    <font>
+                                                                        <Font name="System Bold" size="12.0" />
+                                                                    </font>
+                                                                </Label>
+                                                            </children>
+                                                            <effect>
+                                                                <DropShadow color="#4CAF50" radius="5.0" />
+                                                            </effect>
+                                                        </StackPane>
+
+                                                        <!-- Bàn 10 -->
+                                                        <StackPane onMouseClicked="#selectTable" userData="10" GridPane.columnIndex="3" GridPane.rowIndex="1" style="-fx-cursor: hand;">
+                                                            <children>
+                                                                <Rectangle arcHeight="10.0" arcWidth="10.0" fill="#4CAF50" height="60.0" width="80.0" stroke="#ffffff" strokeWidth="2.0" />
+                                                                <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#2E7D32" height="15.0" width="25.0" translateY="-37.5" />
+                                                                <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#2E7D32" height="15.0" width="25.0" translateY="37.5" />
+                                                                <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#2E7D32" height="25.0" width="15.0" translateX="-47.5" />
+                                                                <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#2E7D32" height="25.0" width="15.0" translateX="47.5" />
+                                                                <Label text="Bàn 10" textFill="WHITE">
+                                                                    <font>
+                                                                        <Font name="System Bold" size="12.0" />
+                                                                    </font>
+                                                                </Label>
+                                                            </children>
+                                                            <effect>
+                                                                <DropShadow color="#4CAF50" radius="5.0" />
+                                                            </effect>
+                                                        </StackPane>
+
+                                                        <!-- Bàn 11 -->
+                                                        <StackPane onMouseClicked="#selectTable" userData="11" GridPane.columnIndex="4" GridPane.rowIndex="1" style="-fx-cursor: hand;">
+                                                            <children>
+                                                                <Rectangle arcHeight="10.0" arcWidth="10.0" fill="#FF9800" height="60.0" width="80.0" stroke="#ffffff" strokeWidth="2.0" />
+                                                                <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#E65100" height="15.0" width="25.0" translateY="-37.5" />
+                                                                <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#E65100" height="15.0" width="25.0" translateY="37.5" />
+                                                                <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#E65100" height="25.0" width="15.0" translateX="-47.5" />
+                                                                <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#E65100" height="25.0" width="15.0" translateX="47.5" />
+                                                                <Label text="Bàn 11" textFill="WHITE">
+                                                                    <font>
+                                                                        <Font name="System Bold" size="12.0" />
+                                                                    </font>
+                                                                </Label>
+                                                            </children>
+                                                            <effect>
+                                                                <DropShadow color="#FF9800" radius="5.0" />
+                                                            </effect>
+                                                        </StackPane>
+
+                                                        <!-- VIP 2 -->
+                                                        <StackPane onMouseClicked="#selectTable" userData="12" GridPane.columnIndex="5" GridPane.rowIndex="1" style="-fx-cursor: hand;">
+                                                            <children>
+                                                                <Rectangle arcHeight="10.0" arcWidth="10.0" fill="#9C27B0" height="60.0" width="80.0" stroke="#ffffff" strokeWidth="2.0" />
+                                                                <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#4A148C" height="15.0" width="25.0" translateY="-37.5" />
+                                                                <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#4A148C" height="15.0" width="25.0" translateY="37.5" />
+                                                                <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#4A148C" height="25.0" width="15.0" translateX="-47.5" />
+                                                                <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#4A148C" height="25.0" width="15.0" translateX="47.5" />
+                                                                <Label text="VIP 2" textFill="WHITE">
+                                                                    <font>
+                                                                        <Font name="System Bold" size="12.0" />
+                                                                    </font>
+                                                                </Label>
+                                                            </children>
+                                                            <effect>
+                                                                <DropShadow color="#9C27B0" radius="5.0" />
+                                                            </effect>
+                                                        </StackPane>
+                                                    </children>
+                                                    <columnConstraints>
+                                                        <ColumnConstraints />
+                                                        <ColumnConstraints />
+                                                        <ColumnConstraints />
+                                                        <ColumnConstraints />
+                                                        <ColumnConstraints />
+                                                        <ColumnConstraints />
+                                                    </columnConstraints>
+                                                    <rowConstraints>
+                                                        <RowConstraints />
+                                                        <RowConstraints />
+                                                    </rowConstraints>
+                                                </GridPane>
+                                            </children>
+                                            <effect>
+                                                <DropShadow color="#16213e" radius="10.0" />
+                                            </effect>
+                                        </VBox>
+                                    </children>
+                                    <padding>
+                                        <Insets left="20.0" right="20.0" />
+                                    </padding>
+                                </VBox>
+
+                                <!-- Order Information Section -->
+                                <VBox prefWidth="930.0" spacing="15.0">
+                                    <children>
+                                        <Label text="📋 Thông Tin Order" textFill="WHITE">
+                                            <font>
+                                                <Font name="System Bold" size="18.0" />
+                                            </font>
+                                        </Label>
+
+                                        <HBox spacing="20.0" style="-fx-background-color: #16213e; -fx-background-radius: 15; -fx-padding: 20;">
+                                            <children>
+                                                <!-- Order ID -->
+                                                <VBox spacing="8.0">
+                                                    <children>
+                                                        <Label text="📄 Mã Order" textFill="WHITE">
+                                                            <font>
+                                                                <Font name="System Bold" size="14.0" />
+                                                            </font>
+                                                        </Label>
+                                                        <Label fx:id="lblOrderId" prefHeight="35.0" text="(chưa có)" textFill="#e16428" style="-fx-background-color: #0f3460; -fx-background-radius: 5; -fx-padding: 8;">
+                                                            <font>
+                                                                <Font name="System Bold" size="14.0" />
+                                                            </font>
+                                                        </Label>
+                                                    </children>
+                                                </VBox>
+
+                                                <!-- Total -->
+                                                <VBox spacing="8.0">
+                                                    <children>
+                                                        <Label text="💰 Tổng Tiền" textFill="WHITE">
+                                                            <font>
+                                                                <Font name="System Bold" size="14.0" />
+                                                            </font>
+                                                        </Label>
+                                                        <Label fx:id="lblTotal" prefHeight="35.0" text="0 VNĐ" textFill="#4CAF50" style="-fx-background-color: #0f3460; -fx-background-radius: 5; -fx-padding: 8;">
+                                                            <font>
+                                                                <Font name="System Bold" size="16.0" />
+                                                            </font>
+                                                        </Label>
+                                                    </children>
+                                                </VBox>
+
+                                                <!-- Action Buttons -->
+                                                <VBox spacing="10.0" alignment="CENTER_RIGHT" HBox.hgrow="ALWAYS">
+                                                    <children>
+                                                        <Button onAction="#newOrder" prefHeight="35.0" prefWidth="120.0" style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-background-radius: 8;" text="➕ Tạo Order">
+                                                            <font>
+                                                                <Font name="System Bold" size="12.0" />
+                                                            </font>
+                                                        </Button>
+                                                        <Button onAction="#reload" prefHeight="35.0" prefWidth="120.0" style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-background-radius: 8;" text="🔄 Làm Mới">
+                                                            <font>
+                                                                <Font name="System Bold" size="12.0" />
+                                                            </font>
+                                                        </Button>
+                                                    </children>
+                                                </VBox>
+                                            </children>
+                                            <effect>
+                                                <DropShadow color="#16213e" radius="10.0" />
+                                            </effect>
+                                        </HBox>
+                                    </children>
+                                    <padding>
+                                        <Insets left="20.0" right="20.0" />
+                                    </padding>
+                                </VBox>
+
+                                <!-- Main Content - Two Columns -->
+                                <HBox prefWidth="930.0" spacing="20.0">
+                                    <children>
+                                        <!-- Left Column - Menu -->
+                                        <VBox prefWidth="455.0" spacing="15.0">
+                                            <children>
+                                                <Label text="🍸 Menu" textFill="WHITE">
+                                                    <font>
+                                                        <Font name="System Bold" size="16.0" />
+                                                    </font>
+                                                </Label>
+
+                                                <!-- Menu Items with Images -->
+                                                <VBox style="-fx-background-color: #16213e; -fx-background-radius: 15; -fx-padding: 15;">
+                                                    <children>
+                                                        <!-- Menu Category Filter -->
+                                                        <HBox alignment="CENTER_LEFT" spacing="10.0" style="-fx-padding: 0 0 15 0;">
+                                                            <children>
+                                                                <Label text="Loại:" textFill="WHITE">
+                                                                    <font>
+                                                                        <Font name="System Bold" size="12.0" />
+                                                                    </font>
+                                                                </Label>
+                                                                <ComboBox fx:id="cbCategory" prefWidth="120.0" style="-fx-background-color: #0f3460; -fx-text-fill: white; -fx-prompt-text-fill: white; -fx-selection-bar-text: white; -fx-focused-text-base-color: white; -fx-text-base-color: white;">
+                                                                </ComboBox>
+                                                            </children>
+                                                        </HBox>
+
+                                                        <!-- Menu Container - Chỉ cuộn dọc -->
+                                                        <ScrollPane prefHeight="280.0" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" fitToWidth="true" style="-fx-background-color: transparent; -fx-background: transparent; -fx-padding: 0 10 0 0;">
+                                                            <content>
+                                                                <VBox fx:id="menuContainer" spacing="10.0" style="-fx-background-color: transparent; -fx-padding: 0 10 0 0;">
+                                                                </VBox>
+                                                            </content>
+                                                        </ScrollPane>
+
+                                                        <!-- Info Label -->
+                                                        <Label text="💡 Click vào món để thêm vào order" textFill="#B0B0B0" style="-fx-padding: 15 0 0 0;">
+                                                            <font>
+                                                                <Font name="System" size="11.0" />
+                                                            </font>
+                                                        </Label>
+                                                    </children>
+                                                    <effect>
+                                                        <DropShadow color="#16213e" radius="10.0" />
+                                                    </effect>
+                                                </VBox>
+                                            </children>
+                                        </VBox>
+
+                                        <!-- Right Column - Order Items -->
+                                        <VBox prefWidth="470.0" spacing="15.0">
+                                            <children>
+                                                <Label text=" Chi Tiết Order" textFill="WHITE">
+                                                    <font>
+                                                        <Font name="System Bold" size="16.0" />
+                                                    </font>
+                                                </Label>
+
+                                                <!-- Order Items with Images -->
+                                                <VBox style="-fx-background-color: #16213e; -fx-background-radius: 15; -fx-padding: 15;">
+                                                    <children>
+                                                        <!-- Order Items Container - Chỉ cuộn dọc -->
+                                                        <ScrollPane prefHeight="320" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" fitToWidth="true" style="-fx-background-color: transparent; -fx-background: transparent; -fx-padding: 0 10 0 0;">
+                                                            <content>
+                                                                <VBox fx:id="orderContainer" spacing="8.0" style="-fx-background-color: transparent; -fx-padding: 0 10 0 0;">
+                                                                </VBox>
+                                                            </content>
+                                                        </ScrollPane>
+
+                                                        <!-- Order Actions -->
+                                                        <HBox alignment="CENTER" spacing="15.0" style="-fx-padding: 15 0 0 0;">
+                                                            <children>
+                                                                <Button onAction="#clearOrder" prefHeight="35.0" prefWidth="100.0" style="-fx-background-color: #f44336; -fx-text-fill: white; -fx-background-radius: 8;" text="🚮Xóa Tất Cả">
+                                                                    <font>
+                                                                        <Font name="System Bold" size="11.0" />
+                                                                    </font>
+                                                                </Button>
+                                                                <Button fx:id="btnCompleteOrder" onAction="#completeOrder" prefHeight="35.0" prefWidth="120.0" style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-background-radius: 8;" text="✅ Hoàn Thành">
+                                                                    <font>
+                                                                        <Font name="System Bold" size="12.0" />
+                                                                    </font>
+                                                                </Button>
+                                                                <Button fx:id="btnPayment" onAction="#goToPayment" prefHeight="35.0" prefWidth="120.0" style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-background-radius: 8;" text="💳 Thanh Toán" visible="false">
+                                                                    <font>
+                                                                        <Font name="System Bold" size="12.0" />
+                                                                    </font>
+                                                                </Button>
+                                                            </children>
+                                                        </HBox>
+                                                    </children>
+                                                    <effect>
+                                                        <DropShadow color="#16213e" radius="10.0" />
+                                                    </effect>
+                                                </VBox>
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                    <padding>
+                                        <Insets left="20.0" right="20.0" />
+                                    </padding>
+                                </HBox>
+
+                                <!-- Quick Actions Section -->
+                                <VBox prefWidth="930.0" spacing="15.0">
+                                    <children>
+                                        <Label text="⚡ Thao Tác Nhanh" textFill="WHITE">
+                                            <font>
+                                                <Font name="System Bold" size="16.0" />
+                                            </font>
+                                        </Label>
+
+                                        <HBox spacing="15.0" style="-fx-background-color: #16213e; -fx-background-radius: 15; -fx-padding: 20;">
+                                            <children>
+                                                <Button onAction="#showAllOrders" prefHeight="50.0" prefWidth="150.0" style="-fx-background-color: #FF9800; -fx-text-fill: white; -fx-background-radius: 10;" text="📋 Xem Tất Cả Orders">
+                                                    <font>
+                                                        <Font name="System Bold" size="12.0" />
+                                                    </font>
+                                                </Button>
+                                                <Button onAction="#showReports" prefHeight="50.0" prefWidth="150.0" style="-fx-background-color: #9C27B0; -fx-text-fill: white; -fx-background-radius: 10;" text="📊 Báo Cáo Doanh Thu">
+                                                    <font>
+                                                        <Font name="System Bold" size="12.0" />
+                                                    </font>
+                                                </Button>
+                                                <Button onAction="#showTableManagement" prefHeight="50.0" prefWidth="150.0" style="-fx-background-color: #607D8B; -fx-text-fill: white; -fx-background-radius: 10;" text="⚙Cài Đặt Bàn">
+                                                    <font>
+                                                        <Font name="System Bold" size="12.0" />
+                                                    </font>
+                                                </Button>
+                                                <Button onAction="#goBack" prefHeight="50.0" prefWidth="150.0" style="-fx-background-color: #795548; -fx-text-fill: white; -fx-background-radius: 10;" text="🏠 Về Trang Chủ">
+                                                    <font>
+                                                        <Font name="System Bold" size="12.0" />
+                                                    </font>
+                                                </Button>
+                                            </children>
+                                            <effect>
+                                                <DropShadow color="#16213e" radius="10.0" />
+                                            </effect>
+                                        </HBox>
+                                    </children>
+                                    <padding>
+                                        <Insets left="20.0" right="20.0" />
+                                    </padding>
+                                </VBox>
+
+                                <!-- Hidden ComboBox for compatibility -->
+                                <ComboBox fx:id="cbTable" visible="false" />
+                            </children>
+                            <padding>
+                                <Insets bottom="20.0" top="20.0" />
+                            </padding>
+                        </VBox>
+                    </content>
+                </ScrollPane>
+
+                <!-- TABLE STATUS POPUP OVERLAY -->
+                <VBox fx:id="tableStatusPopup" alignment="CENTER" style="-fx-background-color: rgba(0,0,0,0.7);" visible="false" onMouseClicked="#hideTableStatusPopup">
+                    <children>
+                        <!-- Popup Content -->
+                        <VBox fx:id="popupContent" spacing="12" style="-fx-background-color: white; -fx-background-radius: 15; -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 15, 0, 0, 5);" onMouseClicked="#preventPopupClose" maxWidth="300">
+                            <children>
+                                <!-- Header -->
+                                <HBox alignment="CENTER" spacing="10">
+                                    <children>
+                                        <Label text="📄" style="-fx-font-size: 20px;" />
+                                        <Label fx:id="popupTableTitle" text="Chọn trạng thái cho Bàn X" style="-fx-font-weight: bold; -fx-font-size: 16px; -fx-text-fill: #333;" />
+                                    </children>
+                                </HBox>
+
+                                <!-- Separator -->
+                                <Pane prefHeight="1" style="-fx-background-color: #e0e0e0;" />
+
+                                <!-- Status Options -->
+                                <VBox spacing="8">
+                                    <children>
+                                        <!-- Empty Status -->
+                                        <Button fx:id="btnStatusEmpty" onAction="#setTableStatusEmpty" prefWidth="260" prefHeight="40"
+                                                style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;">
+                                            <graphic>
+                                                <HBox spacing="10" alignment="CENTER_LEFT">
+                                                    <children>
+                                                        <Circle fill="#FFFFFF" radius="6" />
+                                                        <Label text="Trống" style="-fx-text-fill: white; -fx-font-weight: bold;" />
+                                                    </children>
+                                                </HBox>
+                                            </graphic>
+                                        </Button>
+
+                                        <!-- Occupied Status -->
+                                        <Button fx:id="btnStatusOccupied" onAction="#setTableStatusOccupied" prefWidth="260" prefHeight="40"
+                                                style="-fx-background-color: #f44336; -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;">
+                                            <graphic>
+                                                <HBox spacing="10" alignment="CENTER_LEFT">
+                                                    <children>
+                                                        <Circle fill="#FFFFFF" radius="6" />
+                                                        <Label text="Đang sử dụng" style="-fx-text-fill: white; -fx-font-weight: bold;" />
+                                                    </children>
+                                                </HBox>
+                                            </graphic>
+                                        </Button>
+
+                                        <!-- Reserved Status -->
+                                        <Button fx:id="btnStatusReserved" onAction="#setTableStatusReserved" prefWidth="260" prefHeight="40"
+                                                style="-fx-background-color: #FF9800; -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;">
+                                            <graphic>
+                                                <HBox spacing="10" alignment="CENTER_LEFT">
+                                                    <children>
+                                                        <Circle fill="#FFFFFF" radius="6" />
+                                                        <Label text="Đặt trước" style="-fx-text-fill: white; -fx-font-weight: bold;" />
+                                                    </children>
+                                                </HBox>
+                                            </graphic>
+                                        </Button>
+
+                                        <!-- Ordering Status -->
+                                        <Button fx:id="btnStatusOrdering" onAction="#setTableStatusOrdering" prefWidth="260" prefHeight="40"
+                                                style="-fx-background-color: #9C27B0; -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;">
+                                            <graphic>
+                                                <HBox spacing="10" alignment="CENTER_LEFT">
+                                                    <children>
+                                                        <Circle fill="#FFFFFF" radius="6" />
+                                                        <Label text="Đang chọn" style="-fx-text-fill: white; -fx-font-weight: bold;" />
+                                                    </children>
+                                                </HBox>
+                                            </graphic>
+                                        </Button>
+                                    </children>
+                                </VBox>
+
+                                <!-- Footer -->
+                                <Label text="👆 Chọn trạng thái hoặc click bên ngoài để đóng" style="-fx-font-size: 11px; -fx-text-fill: #666; -fx-text-alignment: center;" />
+                            </children>
+                        </VBox>
+                    </children>
+                </VBox>
+
+                <!-- CONFIRMATION DIALOG OVERLAY -->
+                <VBox fx:id="confirmationDialog" alignment="CENTER" style="-fx-background-color: rgba(0,0,0,0.8);" visible="false">
+                    <children>
+                        <!-- Dialog Content -->
+                        <VBox spacing="20" style="-fx-background-color: white; -fx-background-radius: 15; -fx-padding: 30; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.4), 20, 0, 0, 8);" maxWidth="400">
+                            <children>
+                                <!-- Header -->
+                                <HBox alignment="CENTER" spacing="15">
+                                    <children>
+                                        <Label text="❓" style="-fx-font-size: 32px;" />
+                                        <Label text="Xác nhận hoàn thành order?" style="-fx-font-weight: bold; -fx-font-size: 18px; -fx-text-fill: #333;" />
+                                    </children>
+                                </HBox>
+
+                                <!-- Message -->
+                                <Label fx:id="confirmationMessage" text="Bạn có chắc chắn muốn hoàn thành order này không? Sau khi hoàn thành, sẽ có nút thanh toán xuất hiện."
+                                       style="-fx-font-size: 14px; -fx-text-fill: #666; -fx-text-alignment: center; -fx-wrap-text: true;" />
+
+                                <!-- Buttons -->
+                                <HBox alignment="CENTER" spacing="15">
+                                    <children>
+                                        <Button fx:id="btnConfirmYes" onAction="#confirmOrderCompletion" prefWidth="100" prefHeight="40"
+                                                style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 8;">
+                                            <graphic>
+                                                <Label text="✅ Có" style="-fx-text-fill: white; -fx-font-weight: bold;" />
+                                            </graphic>
+                                        </Button>
+
+                                        <Button fx:id="btnConfirmNo" onAction="#cancelOrderCompletion" prefWidth="100" prefHeight="40"
+                                                style="-fx-background-color: #f44336; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 8;">
+                                            <graphic>
+                                                <Label text="❌ Không" style="-fx-text-fill: white; -fx-font-weight: bold;" />
+                                            </graphic>
+                                        </Button>
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+                    </children>
+                </VBox>
+            </children>
+        </StackPane>
+    </children>
+</AnchorPane>
